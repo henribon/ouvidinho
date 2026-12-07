@@ -211,6 +211,8 @@
 
       this.bpmMin = 60;
       this.bpmMax = 200;
+      this.preferMin = 68; // 70 a 140, com folga para a medida oscilar
+      this.preferMax = 142;
       const grid = [];
       for (let b = this.bpmMin; b <= this.bpmMax + 1e-9; b += 0.5) grid.push(b);
       this.grid = Float64Array.from(grid);
@@ -479,6 +481,7 @@
         hist[g] = hist[g] * 0.8 + score[g] / best;
         if (hist[g] > hist[p]) p = g;
       }
+      p = this._preferRange(p);
       let coarse = grid[p];
       if (p > 0 && p < grid.length - 1) {
         const a = hist[p - 1];
@@ -526,6 +529,24 @@
       this.bpmStrength = strength / found;
       this.bpmVotes = consistent.length;
       this._settleBpm();
+    }
+
+    // O som de 90 e de 180 BPM pode ser igual (o mesmo pulso em colcheias). Quem produz
+    // chama de 90: acima de 140, se a metade também tem apoio, fica a metade; abaixo de 70,
+    // o dobro. Drum & bass (174) sai como 87, e no app dá para dobrar.
+    _preferRange(p) {
+      const grid = this.grid;
+      const hist = this.tempoHist;
+      const step = grid[1] - grid[0];
+      const near = (bpm) => {
+        const c = Math.round((bpm - this.bpmMin) / step);
+        let q = -1;
+        for (let i = c - 2; i <= c + 2; i++) if (i >= 0 && i < grid.length && (q < 0 || hist[i] > hist[q])) q = i;
+        return q;
+      };
+      const b = grid[p];
+      const q = b > this.preferMax ? near(b / 2) : b < this.preferMin ? near(b * 2) : -1;
+      return q >= 0 && hist[q] >= 0.35 * hist[p] ? q : p;
     }
 
     _settleBpm() {

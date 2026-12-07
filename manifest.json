@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Ouvidinho — Tom & BPM",
   "short_name": "Ouvidinho",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Ouve o áudio da aba por alguns segundos e define a tonalidade (com notação Camelot) e o BPM da música.",
   "minimum_chrome_version": "116",
   "permissions": ["tabCapture", "offscreen", "activeTab", "storage"],

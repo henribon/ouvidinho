@@ -60,6 +60,8 @@ const cases = [
   { name: 'Sol maior, 120 BPM, A=432 Hz', bpm: 120, a4: 432, tonic: 7, mode: 'major', chords: [['G', 'maj'], ['C', 'maj'], ['D', 'maj'], ['G', 'maj']] },
   { name: 'Mi menor, 95 BPM', bpm: 95, tonic: 4, mode: 'minor', chords: [['E', 'min'], ['C', 'maj'], ['B', 'maj'], ['E', 'min']] },
   { name: 'Lá maior, 122 BPM', bpm: 122, tonic: 9, mode: 'major', chords: [['A', 'maj'], ['D', 'maj'], ['E', 'maj'], ['A', 'maj']] },
+  { name: 'Lá menor, 80 BPM, colcheias fortes (não dobra para 160)', bpm: 80, drums: 'eighths', tonic: 9, mode: 'minor', chords: [['A', 'min'], ['D', 'min'], ['E', 'maj'], ['A', 'min']] },
+  { name: 'Ré menor, 90 BPM, boom bap com chimbal em semicolcheias', bpm: 90, drums: 'boombap', tonic: 2, mode: 'minor', chords: [['D', 'min'], ['G', 'min'], ['A', 'maj'], ['D', 'min']] },
   { name: 'Dó menor, 85 BPM, sem bateria', bpm: 85, drums: false, tonic: 0, mode: 'minor', chords: [['C', 'min'], ['F', 'min'], ['G', 'maj'], ['C', 'min']] },
 ];
 

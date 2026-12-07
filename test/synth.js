@@ -58,7 +58,59 @@
       }
     }
 
-    if (drums) {
+    // boom bap: bumbo quebrado (1, "e" do 2, 3 e meio), caixa forte no 2 e 4 e chimbal em
+    // semicolcheias com acento, que é o que faz o detector achar o dobro do BPM
+    if (drums === 'boombap') {
+      const nBars = Math.ceil(seconds / (4 * beat));
+      const hit = (t0, len, fn) => {
+        const i0 = Math.round(t0 * sr);
+        for (let i = 0; i < len * sr && i0 + i < out.length; i++) out[i0 + i] += fn(i / sr);
+      };
+      const kick = (t0, g) => {
+        let ph = 0;
+        hit(t0, 0.35, (t) => {
+          ph += (2 * Math.PI * (50 + 100 * Math.exp(-t / 0.025))) / sr;
+          return g * Math.exp(-t / 0.15) * Math.sin(ph);
+        });
+      };
+      for (let b = 0; b < nBars; b++) {
+        const t0 = b * 4 * beat;
+        kick(t0, 0.6);
+        kick(t0 + 1.5 * beat, 0.45);
+        kick(t0 + 2.5 * beat, 0.5);
+        kick(t0 + 2.75 * beat, 0.35);
+        for (const s of [1, 3]) hit(t0 + s * beat, 0.3, (t) => 0.35 * Math.exp(-t / 0.09) * (rand() * 2 - 1) + 0.2 * Math.exp(-t / 0.05) * Math.sin(2 * Math.PI * 185 * t));
+        for (let h = 0; h < 16; h++) {
+          const g = h % 2 === 0 ? 0.16 : 0.11;
+          let prev = 0;
+          hit(t0 + (h * beat) / 4, 0.05, (t) => {
+            const nz = rand() * 2 - 1;
+            const v = g * Math.exp(-t / 0.012) * (nz - prev);
+            prev = nz;
+            return v;
+          });
+        }
+      }
+    } else if (drums === 'eighths') {
+      // pulso forte e igual em colcheias (bumbo leve + chimbal) e caixa fraca no 2 e 4:
+      // pelo som, tanto faz 90 ou 180; quem toca chama de 90
+      const n8 = Math.ceil(seconds / (beat / 2));
+      for (let k = 0; k < n8; k++) {
+        const i0 = Math.round((k * beat * sr) / 2);
+        let ph = 0;
+        let prev = 0;
+        for (let i = 0; i < 0.2 * sr && i0 + i < out.length; i++) {
+          const t = i / sr;
+          ph += (2 * Math.PI * (55 + 80 * Math.exp(-t / 0.02))) / sr;
+          const nz = rand() * 2 - 1;
+          out[i0 + i] += 0.4 * Math.exp(-t / 0.08) * Math.sin(ph) + 0.15 * Math.exp(-t / 0.015) * (nz - prev);
+          prev = nz;
+        }
+        if (k % 4 === 2) {
+          for (let i = 0; i < 0.2 * sr && i0 + i < out.length; i++) out[i0 + i] += 0.08 * Math.exp(-(i / sr) / 0.06) * (rand() * 2 - 1);
+        }
+      }
+    } else if (drums) {
       const nBeats = Math.ceil(seconds / beat);
       for (let k = 0; k < nBeats; k++) {
         const tb = k * beat;
