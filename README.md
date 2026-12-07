@@ -1,5 +1,7 @@
 # Ouvidinho — Tom & BPM
 
+> **O Ouvidinho agora faz parte do [Picote Sampler](https://bonbap.com.br/picote/)** ([código](https://github.com/henribon/picote)): o botão **Ouvir** faz o mesmo, e o Picote ainda grava, picota e muda o tom da aba. Este repositório foi arquivado; a última versão é a 1.1.1.
+
 Extensão para Chrome (e navegadores baseados em Chromium: Edge, Brave, Opera, Vivaldi) que **ouve o áudio da aba** por alguns segundos e **define o tom da música**, no espírito do Auto-Key da Antares: escuta, decide e não fica mudando.
 
 - **Tonalidade**: nome em português (ex.: *Lá menor*), cifra (*Am*), notação **Camelot** (*8A*, para mixagem harmônica) e tonalidade relativa
